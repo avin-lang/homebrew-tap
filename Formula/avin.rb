@@ -3,7 +3,7 @@ class Avin < Formula
   homepage "https://github.com/avin-lang/avin"
   # `scripts/release.sh <version>` writes this file into its output directory with the version and
   # the tarball's sha256 filled in; that copy is the one that goes into the tap.
-  version "0.0.44"
+  version "0.0.45"
 
   # macOS arm64 only: the tarball is built on the author's machine by the release script, which
   # proves it from where it was unpacked before it is published.
@@ -11,7 +11,7 @@ class Avin < Formula
   depends_on :macos
 
   url "https://github.com/avin-lang/avin/releases/download/v#{version}/avin-#{version}-darwin-arm64.tar.gz"
-  sha256 "ac4f6a885a99d1dd85a6b0a1dc7b366af5563a123c875ce827810309f8912bee"
+  sha256 "32e556ea5c7572bc572b66dcfd00ff37910c99b38b69bffc46cf98febdf27598"
 
   # Run-time dependencies. avin links every program with clang, which Xcode's command-line tools
   # provide. The runtime's archive ships prebuilt, so a program that reaches no Sysl binding needs
@@ -20,8 +20,9 @@ class Avin < Formula
   # LLVM's archiver with it.
   depends_on "sysl-lang/tap/sysl"
 
-  # TLS -- `avin.net.tls` and `https` in `avin.net.http` -- binds the Sysl package `openssl`, which
-  # links the machine's OpenSSL, found by pkg-config, and trusts its certificate store.
+  # TLS -- `avin.net.tls` and `https` in `avin.net.http` -- and `avin.crypto`'s signing and sealing
+  # bind the Sysl package `openssl`, which links the machine's OpenSSL, found by pkg-config, and
+  # trusts its certificate store.
   depends_on "openssl@3"
 
   # `avin.compress` links the system zlib. macOS ships one; Linux takes it from here.
