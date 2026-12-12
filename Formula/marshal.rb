@@ -1,30 +1,27 @@
 class Marshal < Formula
-  desc "Job manager for building, testing and releasing: a budget, a landing lane, learned deadlines"
+  desc "Job manager for building, testing and releasing: priority levels, a memory budget, learning"
   homepage "https://github.com/avin-lang/marshal"
-  version "0.5.0"
+  version "0.6.0"
 
-  # macOS arm64 only: the executable is built with avin on the author's machine and links nothing
-  # but the system library. marshal's stock steps are avin programs it compiles the first time a
-  # job type uses them, so avin is a run-time dependency.
-  depends_on "avin-lang/tap/avin"
+  # macOS arm64 only: the executable is built with avin on the author's machine and links the
+  # system library and OpenSSL.
   depends_on arch: :arm64
   depends_on :macos
+  depends_on "openssl@4"
 
   url "https://github.com/avin-lang/marshal/releases/download/v#{version}/marshal-#{version}-darwin-arm64.tar.gz"
-  sha256 "da4b817785c032f1ed52807e78336bad0f82bc22fd178d49fa1353e54e1552be"
+  sha256 "cd4e339e099c1d551fade8bb5ab65eaa80aa35120af46d746161ff6e0ced5899"
 
   def install
-    # The tarball holds bin/marshal and share/marshal (the stock job types and steps), which the
-    # executable finds at <exe>/../../share/marshal.
+    # The tarball holds bin/marshal and share/marshal (train.zsh, the merge train script).
     bin.install "bin/marshal"
     pkgshare.install Dir["share/marshal/*"]
   end
 
   test do
+    assert_match "How marshal learns", shell_output("#{bin}/marshal --help")
     assert_match "usage: marshal", shell_output("#{bin}/marshal --help")
     assert_match "marshal #{version}", shell_output("#{bin}/marshal version")
-    # the stock job types and steps sit where the executable looks for them
-    assert_path_exists pkgshare/"types/train.job"
-    assert_path_exists pkgshare/"steps/git/main.avin"
+    assert_path_exists pkgshare/"train.zsh"
   end
 end
