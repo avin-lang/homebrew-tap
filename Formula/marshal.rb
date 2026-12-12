@@ -11,7 +11,7 @@ class Marshal < Formula
   depends_on :macos
 
   url "https://github.com/avin-lang/marshal/releases/download/v#{version}/marshal-#{version}-darwin-arm64.tar.gz"
-  sha256 "68ba482f1d409007b27b40f38e3da54db6a8745f9f6ee87b399a269fb435f2e8"
+  sha256 "8f7a9b23c108c636a70efcc45b6156d1a97bc97d369aaf1c0a020f2b1b6c54b1"
 
   def install
     # The tarball holds bin/marshal and share/marshal (the stock job types and steps), which the
