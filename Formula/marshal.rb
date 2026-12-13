@@ -1,7 +1,7 @@
 class Marshal < Formula
   desc "Job manager for building, testing and releasing: priority levels, a memory budget, learning"
   homepage "https://github.com/avin-lang/marshal"
-  version "0.6.1"
+  version "0.6.2"
 
   # macOS arm64 only: the executable is built with avin on the author's machine and links the
   # system library and OpenSSL.
@@ -10,7 +10,7 @@ class Marshal < Formula
   depends_on "openssl@4"
 
   url "https://github.com/avin-lang/marshal/releases/download/v#{version}/marshal-#{version}-darwin-arm64.tar.gz"
-  sha256 "2bd188ca5e81d891045873da8457faae2e0150a73d30f7ac01ba8a9b1b958f80"
+  sha256 "49acd9c27636917c4ea206c7144de3762cd0862a415636fdb3d9778ffd4acd1f"
 
   def install
     # The tarball holds bin/marshal and share/marshal (train.zsh, the merge train script).
