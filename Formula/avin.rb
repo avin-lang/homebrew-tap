@@ -3,7 +3,7 @@ class Avin < Formula
   homepage "https://github.com/avin-lang/avin"
   # `scripts/release.sh <version>` writes this file into its output directory with the version and
   # the tarball's sha256 filled in; that copy is the one that goes into the tap.
-  version "0.0.53"
+  version "0.0.54"
 
   # macOS arm64 only: the tarball is built on the author's machine by the release script, which
   # proves it from where it was unpacked before it is published.
@@ -11,7 +11,7 @@ class Avin < Formula
   depends_on :macos
 
   url "https://github.com/avin-lang/avin/releases/download/v#{version}/avin-#{version}-darwin-arm64.tar.gz"
-  sha256 "1b7f3608b433e4f6a01a22468556d45842a4fcf4a80b767f467406c32943b722"
+  sha256 "b0810ddee4f016f697823ec1904ed9bf26c04cec7e79ae2e4ed18cce2331ac9e"
 
   # Run-time dependencies. avin links every program with clang, which Xcode's command-line tools
   # provide. The runtime's archive ships prebuilt, so a program that reaches no Sysl binding needs
@@ -40,7 +40,7 @@ class Avin < Formula
   # members of a process group and the children of a process from Sysl 0.9.10. The runtime's
   # package is built with Sysl 0.20.1 and names that release (Sysl 0.20 changed what code written
   # for 0.19 may say: `to_string` needs `Display`, `print` has no newline, `Cli` is `Options`); the
-  # collector it links is gc 0.5.0.
+  # collector it links is gc 0.6.0.
   # A dependency cannot name a least version, so it is checked here.
   MINIMUM_SYSL = "0.20.1".freeze
 
