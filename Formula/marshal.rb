@@ -2,6 +2,7 @@ class Marshal < Formula
   desc "Job manager for building, testing and releasing: priority levels, a memory budget, learning"
   homepage "https://github.com/avin-lang/marshal"
   version "0.6.10"
+  license "ISC"
 
   # macOS arm64 only: the executable is built with avin on the author's machine and links the
   # system library and OpenSSL.

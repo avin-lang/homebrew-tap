@@ -2,6 +2,7 @@ class Typist < Formula
   desc "Typing practice in the terminal, with live speed and accuracy"
   homepage "https://github.com/avin-lang/typist"
   version "0.2.2"
+  license "ISC"
 
   # macOS arm64 only: the executable is built with avin on the author's machine and links nothing
   # but the system library. Its passages are compiled in, so it needs neither avin nor any data
