@@ -20,7 +20,7 @@ class Marshal < Formula
   end
 
   test do
-    assert_match "How marshal learns", shell_output("#{bin}/marshal --help")
+    assert_match "so marshal learns it", shell_output("#{bin}/marshal --help")
     assert_match "usage: marshal", shell_output("#{bin}/marshal --help")
     assert_match "marshal #{version}", shell_output("#{bin}/marshal version")
     assert_path_exists pkgshare/"train.zsh"
