@@ -9,4 +9,4 @@ Programs are linked with clang from Xcode's command-line tools; Sysl is installe
 for the standard library's bindings.
 
 See [avin-lang/avin](https://github.com/avin-lang/avin) and its
-[documentation](https://avin-lang.github.io/avin/).
+[documentation](https://avinlang.dev/).
