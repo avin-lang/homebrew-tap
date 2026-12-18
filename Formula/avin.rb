@@ -3,7 +3,7 @@ class Avin < Formula
   homepage "https://github.com/avin-lang/avin"
   # `scripts/release.sh <version>` writes this file into its output directory with the version and
   # the tarball's sha256 filled in; that copy is the one that goes into the tap.
-  version "0.0.75"
+  version "0.0.76"
   license "ISC"
 
   # macOS arm64 only: the tarball is built on the author's machine by the release script, which
@@ -12,7 +12,7 @@ class Avin < Formula
   depends_on :macos
 
   url "https://github.com/avin-lang/avin/releases/download/v#{version}/avin-#{version}-darwin-arm64.tar.gz"
-  sha256 "4ac599d3a1aec85eeaaa65d7bb6eb3d20fdc097bbd28a93f7c4b5369d931df3d"
+  sha256 "d838353e714af03e3f34fd1454de69967b305182d372c8bc5bf5f0f6a07a698c"
 
   # Run-time dependencies. avin links every program with clang, which Xcode's command-line tools
   # provide. The runtime's archive ships prebuilt, so a program that reaches no Sysl binding needs
