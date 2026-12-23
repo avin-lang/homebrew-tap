@@ -1,7 +1,7 @@
 class Typist < Formula
   desc "Typing practice in the terminal, with live speed and accuracy"
   homepage "https://github.com/avin-lang/typist"
-  version "0.2.2"
+  version "0.2.3"
   license "ISC"
 
   # macOS arm64 only: the executable is built with avin on the author's machine and links nothing
@@ -11,7 +11,7 @@ class Typist < Formula
   depends_on :macos
 
   url "https://github.com/avin-lang/typist/releases/download/v#{version}/typist-#{version}-darwin-arm64.tar.gz"
-  sha256 "3d452a41510d34763c2c562f6173253a4fa135f9d5a5f71e38a7416955315369"
+  sha256 "f41da4973263caa59ac6734d5ba864815c9ddcddc5171b8398a07f05363948ad"
 
   def install
     # The tarball holds bin/typist and nothing else, and brew unpacks an archive with one top-level
