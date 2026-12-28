@@ -3,7 +3,7 @@ class Avin < Formula
   homepage "https://github.com/avin-lang/avin"
   # `scripts/release.sh <version>` writes this file into its output directory with the version and
   # the tarball's sha256 filled in; that copy is the one that goes into the tap.
-  version "0.0.89"
+  version "0.0.90"
   license "ISC"
 
   # macOS arm64 only: the tarball is built on the author's machine by the release script, which
@@ -12,7 +12,7 @@ class Avin < Formula
   depends_on :macos
 
   url "https://github.com/avin-lang/avin/releases/download/v#{version}/avin-#{version}-darwin-arm64.tar.gz"
-  sha256 "e81429785cfdd1bba11c4b6c726bee377bad80acbc5a77898693a11d1146b129"
+  sha256 "71da23020150c298f9a3099433763084e5800cb2a6f69d3b0584b2c6182f0f71"
 
   # Run-time dependencies. avin links every program with clang, which Xcode's command-line tools
   # provide. The runtime's archive ships prebuilt, so a program that reaches no Sysl binding needs
@@ -41,10 +41,10 @@ class Avin < Formula
   # members of a process group and the children of a process from Sysl 0.9.10. Sysl 0.20 made
   # `to_string` need `Display`, `print` print no newline, and `Cli` `Options`, and Sysl 0.21 tells a
   # pointer that is only read, `*const T`, from one that writes: `as_ptr` answers the first and
-  # `as_mut_ptr` the second. The least version is the oldest Avin is tested with, and the one the
+  # `as_mut_ptr` the second. `process.findProgram` is Sysl 0.25's `find_program`. The least version is the oldest Avin is tested with, and the one the
   # runtime's package names; the collector it links is gc 0.6.1.
   # A dependency cannot name a least version, so it is checked here.
-  MINIMUM_SYSL = "0.24.2".freeze
+  MINIMUM_SYSL = "0.25.0".freeze
 
   def install
     sysl = Formula["sysl-lang/tap/sysl"]
